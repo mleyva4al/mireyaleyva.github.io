@@ -1,0 +1,685 @@
+/* ================================
+   ESTILO TECH DARK - MIREYA LEYVA
+   ================================ */
+
+:root {
+  --primary: #ffffff;    
+  --dark: #0a0a0a;       
+  --medium: #161616;     
+  --light: #2a2a2a;      
+  --accent: #00ff41;     
+  --text: #d1d1d1;       
+  --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  line-height: 1.8; 
+  overflow-x: hidden;
+}
+
+/* ================================
+   HEADER: Profesional & Alineado
+   ================================ */
+header {
+  background: var(--dark);
+  padding: 140px 20px; 
+  border-bottom: 1px solid var(--light);
+  animation: fadeIn 1s ease-out;
+}
+
+.main-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Se centran para estar más cerca entre sí */
+  max-width: 900px;        /* Contenedor más estrecho para evitar que se alejen */
+  margin: 0 auto;
+  gap: 50px;               /* Espacio controlado entre texto y foto */
+}
+
+.header-text {
+  text-align: left;
+  flex: none;              /* Evita que el texto empuje la foto hacia afuera */
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: -1px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: flex;           /* Flex para alinear el cursor correctamente */
+  align-items: center;
+}
+
+/* Línea decorativa profesional debajo del nombre */
+.header-status-line {
+  width: 100px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+header p {
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+/* ================================
+   PHOTO VIBE: Circular + Escaneo
+   ================================ */
+.header-photo {
+  flex: none;             /* Mantiene su tamaño sin expandirse */
+  display: flex;
+  justify-content: center;
+}
+
+.photo-frame {
+  position: relative;
+  width: 170px;           /* Ligeramente más compacta para armonía visual */
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-frame img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--dark);
+  z-index: 2;
+  filter: grayscale(10%) contrast(105%);
+}
+
+/* Anillo de rotación sutil */
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-top: 2px solid var(--accent);
+  animation: rotate-tech 6s linear infinite;
+  z-index: 1;
+}
+
+@keyframes rotate-tech {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================================
+   NAVBAR & MAIN
+   ================================ */
+nav {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(12px);
+  padding: 22px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--light);
+}
+
+.nav-wrapper {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: var(--transition);
+  opacity: 0.7;
+}
+
+nav a:hover, nav a.active {
+  color: var(--accent);
+  opacity: 1;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 100px 40px;
+}
+
+section {
+  margin-bottom: 140px;
+  animation: slideUp 0.8s ease-out both;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 45px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--light);
+}
+
+.card {
+  background: var(--medium);
+  border: 1px solid var(--light);
+  padding: 50px;
+  border-radius: 4px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* ================================
+   GRID & BARS
+   ================================ */
+.stack-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.bar {
+  background: var(--light);
+  height: 6px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.progress {
+  background: var(--accent);
+  height: 100%;
+  border-radius: 4px;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-bottom: 100px;
+}
+
+.stat-card {
+  padding: 30px;
+  background: var(--medium);
+  border: 1px solid var(--light);
+  text-align: left;
+  border-left: 3px solid var(--light);
+}
+
+.stat-card:hover { border-left-color: var(--accent); }
+
+.stat-label { font-size: 0.7rem; color: #666; text-transform: uppercase; margin-bottom: 5px; display: block; }
+.stat-value { font-size: 1rem; color: var(--primary); font-weight: bold; }
+
+/* ================================
+   TERMINAL LOG
+   ================================ */
+.terminal-log {
+  background: #050505;
+  padding: 40px;
+  border: 1px solid var(--light);
+  font-size: 0.9rem;
+}
+
+.log-entry { margin-bottom: 12px; }
+.log-entry span { color: var(--accent); font-weight: bold; margin-right: 15px; }
+
+/* ================================
+   ANIMATIONS & FOOTER
+   ================================ */
+footer { padding: 80px 20px; text-align: center; border-top: 1px solid var(--light); color: #444; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+.cursor {
+  display: inline-block;
+  width: 10px; 
+  height: 35px;           /* Altura ajustada a la tipografía */
+  background: var(--accent);
+  animation: blink 1s infinite;
+  margin-left: 25px;      /* MAS SEPARACIÓN solicitada */
+  box-shadow: 0 0 10px var(--accent);
+  vertical-align: middle;
+}
+@media (max-width: 768px) {
+  .main-header-flex { 
+    flex-direction: column-reverse; 
+    gap: 30px;
+  }
+  header h1 {
+    justify-content: center; /* Centra el nombre y cursor en móvil */
+  }
+  .header-status-line {
+    margin: 0 auto 20px auto; /* Centra la línea verde en móvil */
+  }
+}
+/* Estilos específicos para la página de Educación */
+
+.card-header-tech {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.role-title {
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.date-tag {
+  display: inline-block;
+  background: var(--light);
+  color: var(--accent);
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.badge, .badge-alt {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.badge-alt {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.tech-list {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.tech-list li {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tech-list li i {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.card-description {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+/* ================================
+   CERTIFICATION GRID STYLES
+   ================================ */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background: var(--medium);
+  border: 1px solid var(--light);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-card:hover {
+  border-color: var(--accent);
+  background: #1a1a1a;
+  transform: scale(1.02);
+}
+
+.cert-icon {
+  font-size: 1.8rem;
+  color: var(--accent);
+  min-width: 50px;
+  text-align: center;
+}
+
+.cert-info h3 {
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.cert-info p {
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0;
+}
+
+.cert-date {
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: rgba(0, 255, 65, 0.1);
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+/* Variaciones de tarjetas para jerarquía visual */
+.cert-card.gold {
+  border-left: 4px solid var(--accent);
+}
+
+.cert-card.alert {
+  border-left: 4px solid #ff5f56; /* Rojo malware */
+}
+
+.cert-card.biz {
+  border-left: 4px solid #ffbd2e; /* Amarillo finanzas */
+}
+
+/* Decoración estilo tech para las esquinas de las tarjetas de certs */
+.cert-card::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 10px; height: 10px;
+  border-top: 1px solid var(--light);
+  border-right: 1px solid var(--light);
+}
+/* ================================
+   PROJECTS GALLERY STYLES
+   ================================ */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: var(--medium);
+  border: 1px solid var(--light);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 65, 0.1);
+}
+
+.project-header {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--light);
+}
+
+.project-main-icon {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.project-status {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  background: var(--light);
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.project-content {
+  padding: 25px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-content h3 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.project-content p {
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.8;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.tech-stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tech-stack-tags span {
+  font-size: 0.7rem;
+  background: rgba(0, 255, 65, 0.05);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  color: var(--accent);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+/* Botón estilo terminal */
+.btn-git {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-git:hover {
+  background: var(--accent);
+  color: var(--dark);
+  box-shadow: 0 0 15px var(--accent);
+}
+/* ================================
+   SKILLS & PROGRESS BARS
+   ================================ */
+
+.skills-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.skill-group {
+  margin-bottom: 60px; /* Espacio entre secciones */
+}
+
+.skill-item {
+  margin-bottom: 25px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.skill-info .pct {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Rediseño de las barras para que se vean más "tech" */
+.bar {
+  background: rgba(255, 255, 255, 0.05);
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--light);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress {
+  background: var(--accent);
+  height: 100%;
+  border-radius: 0;
+  box-shadow: 0 0 15px var(--accent);
+  transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+}
+
+/* Efecto de rejilla sobre la barra para que parezca una pantalla vieja */
+.bar::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent 90%, rgba(0,0,0,0.3) 10%);
+  background-size: 10px 100%;
+  z-index: 1;
+}
+
+.skill-group h2 {
+  border-left: 4px solid var(--accent);
+  padding-left: 15px;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+}
+/* ================================
+   CONTACT CHANNELS STYLES
+   ================================ */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 700px; /* Centrado y estrecho para verse más pro */
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: var(--medium);
+  border: 1px solid var(--light);
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  text-decoration: none;
+  transition: var(--transition);
+  position: relative;
+}
+
+.contact-card:hover {
+  background: rgba(0, 255, 65, 0.05);
+  border-color: var(--accent);
+  transform: translateX(10px); /* Desplazamiento lateral elegante */
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  color: var(--accent);
+  width: 40px;
+  text-align: center;
+}
+
+.contact-info .label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+.contact-info .value {
+  display: block;
+  font-size: 1rem;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Indicador de estado parpadeante */
+.status-indicator {
+  position: absolute;
+  right: 25px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.status-indicator.online {
+  animation: blink 2s infinite ease-in-out;
+}
+
+/* Ajuste responsivo */
+@media (max-width: 768px) {
+  .contact-card:hover {
+    transform: translateY(-5px);
+  }
+}
